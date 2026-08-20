@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluency for Work — Antes de tu sesión</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --white: #F5F2ED;
+    --red: #D63B2F;
+    --red-dark: #A8271D;
+    --gray: #1A1A1A;
+    --gray-mid: #2E2E2E;
+    --gray-light: #888;
+    --accent: #E8E0D4;
+    --green: #3B9E5F;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .badge {
+    text-align: center;
+    padding: 14px 20px;
+    background: var(--red);
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 70px 40px 40px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--red);
+  }
+
+  .hero .subhead {
+    font-size: 17px;
+    color: var(--accent);
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .session-box {
+    display: inline-block;
+    background: var(--gray);
+    border: 1px solid var(--gray-mid);
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 16px 28px;
+    font-size: 14px;
+    color: var(--gray-light);
+    margin-top: 24px;
+    text-align: left;
+  }
+
+  .session-box strong { color: var(--white); }
+
+  .divider {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto 60px;
+    padding: 0 40px;
+  }
+
+  .divider-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gray-mid), transparent);
+  }
+
+  .steps-section {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 70px;
+  }
+
+  .step-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .step-label span { color: var(--white); }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 24px;
+    color: var(--white);
+  }
+
+  .video-wrapper-real {
+    position: relative;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--gray-mid);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .vsl-unmute-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(0,0,0,0.75);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s;
+  }
+  .vsl-unmute-btn:hover { background: rgba(0,0,0,0.95); }
+
+  .step-caption {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--gray-light);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  .step-caption em { color: var(--white); font-style: normal; }
+
+  /* FAQ QUICK RECAP */
+  .faq-recap {
+    max-width: 700px;
+    margin: 36px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .faq-item {
+    padding: 0;
+  }
+
+  .faq-q {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+
+  .faq-a {
+    font-size: 14px;
+    color: var(--accent);
+    line-height: 1.55;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    max-width: 700px;
+    margin: 36px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 20px;
+    padding: 18px 0;
+  }
+
+  .timeline-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--red);
+    min-width: 90px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .timeline-body .timeline-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .timeline-body .timeline-text {
+    font-size: 14px;
+    color: var(--accent);
+    line-height: 1.55;
+  }
+
+  .placeholder-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--gray-light);
+    font-style: italic;
+    margin-top: 16px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-section {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px 70px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .section-title em { font-style: normal; color: var(--red); }
+
+  .video-test-grid { display:grid; grid-template-columns:1fr; gap:24px; max-width: 500px; margin: 0 auto; }
+  .video-test-card { background:var(--gray); border:1px solid var(--gray-mid); border-radius:10px; overflow:hidden; }
+  .video-test-wrap { position:relative; }
+  .video-test-wrap iframe { display:block; border:0; }
+  .unmute-btn {
+    position:absolute; top:12px; right:12px;
+    background:rgba(0,0,0,0.75); border:1px solid rgba(255,255,255,0.2);
+    color:var(--white); font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500;
+    padding:7px 14px; border-radius:6px; cursor:pointer; z-index:10;
+    backdrop-filter:blur(4px); transition:background 0.2s;
+  }
+  .unmute-btn:hover { background:rgba(0,0,0,0.95); }
+  .video-test-info { padding:16px 18px; }
+  .video-test-name { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--white); margin-bottom:3px; }
+  .video-test-role { font-size:12px; color:var(--gray-light); }
+
+  /* COMMITMENT BOX */
+  .commitment-section {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px 70px;
+  }
+
+  .commitment-box {
+    background: var(--gray);
+    border: 1px solid var(--gray-mid);
+    border-left: 4px solid var(--green);
+    border-radius: 10px;
+    padding: 32px 36px;
+  }
+
+  .commitment-box .label {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+
+  .commitment-box p {
+    font-size: 15px;
+    color: var(--accent);
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  .commitment-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  .commitment-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: var(--accent);
+    line-height: 1.6;
+  }
+
+  .commitment-list li::before {
+    content: '✓';
+    color: var(--green);
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  .whatsapp-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    margin-top: 12px;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .whatsapp-cta:hover { background: #2f8350; transform: translateY(-2px); }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 32px 40px;
+    border-top: 1px solid var(--gray-mid);
+    font-size: 12px;
+    color: var(--gray-light);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+</style>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '713561654366699');
+fbq('track', 'ViewContent', {content_name: 'seguimiento_post_agenda'});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=713561654366699&ev=ViewContent&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<!-- BADGE -->
+<div class="badge">
+  ✅ Tu sesión de diagnóstico ya está reservada
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 class="fade-up delay-1" id="heroTitle">
+    Antes de tu sesión, <em>mirá esto.</em>
+  </h1>
+  <p class="subhead fade-up delay-2" id="heroSubhead">
+    3 videos cortos (menos de 10 minutos en total) para que llegues a la llamada sabiendo exactamente qué esperar y le saques el máximo provecho.
+  </p>
+  <div class="session-box fade-up delay-2" id="sessionBox" style="display:none;">
+    <strong>Tu sesión:</strong> <span id="sessionDetails"></span>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div></div>
+
+<!-- PASO 1: INTRO A LA LLAMADA -->
+<section class="steps-section">
+  <p class="step-label">PASO 1: <span>Qué va a pasar en tu llamada</span></p>
+  <h2 class="step-title">Así es tu sesión de diagnóstico con Ailén</h2>
+  <div class="video-wrapper-real">
+    <div style="padding:56.25% 0 0 0;position:relative;">
+      <iframe
+        id="videoIntro"
+            src="https://player.vimeo.com/video/1219967740?title=0&byline=0&portrait=0&badge=0&autopause=0&muted=1&player_id=0&app_id=58479"
+        frameborder="0"
+        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+        title="Introduccion a la llamada"></iframe>
+    </div>
+  </div>
+  <p class="step-caption">En menos de 3 minutos vas a saber <em>exactamente</em> qué se conversa en los 45 minutos de la sesión — y por qué no es una charla de ventas, es un diagnóstico real de tu caso.</p>
+</section>
+
+<div class="divider"><div class="divider-line"></div></div>
+
+<!-- PASO 2: OBJECIONES -->
+<section class="steps-section">
+  <p class="step-label">PASO 2: <span>Las dudas que seguramente tenés</span></p>
+  <h2 class="step-title">Lo que la mayoría se pregunta antes de esta llamada</h2>
+  <div class="video-wrapper-real">
+    <div style="padding:56.25% 0 0 0;position:relative;">
+      <iframe
+        id="videoObj"
+            src="https://player.vimeo.com/video/1219968933?title=0&byline=0&portrait=0&badge=0&autopause=0&muted=1&player_id=0&app_id=58479"
+        frameborder="0"
+        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+        title="Video creencias limitantes"></iframe>
+    </div>
+  </div>
+
+</section>
+
+<div class="divider"><div class="divider-line"></div></div>
+
+<!-- PASO 3: ETAPAS DEL PROGRAMA -->
+<section class="steps-section">
+  <p class="step-label">PASO 3: <span>Cómo es el camino</span></p>
+  <h2 class="step-title">Las etapas del programa, explicadas</h2>
+  <div class="video-wrapper-real">
+    <div style="padding:56.25% 0 0 0;position:relative;">
+      <iframe
+        id="videoEtapas"
+            src="https://player.vimeo.com/video/1219969512?title=0&byline=0&portrait=0&badge=0&autopause=0&muted=1&player_id=0&app_id=58479"
+        frameborder="0"
+        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+        title="Las etapas del programa"></iframe>
+    </div>
+  </div>
+
+</section>
+
+<div class="divider"><div class="divider-line"></div></div>
+
+<!-- TESTIMONIOS -->
+<section class="testimonials-section">
+  <h2 class="section-title">Esto es lo que pasa <em>del otro lado</em></h2>
+  <div class="video-test-grid">
+    <div class="video-test-card">
+      <div class="video-test-wrap">
+        <div style="padding:56.25% 0 0 0;position:relative;">
+          <iframe
+            id="testFranco"
+            src="https://player.vimeo.com/video/1219977465?title=0&byline=0&portrait=0&badge=0&autopause=0&muted=1&player_id=0&app_id=58479"
+            frameborder="0"
+            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            style="position:absolute;top:0;left:0;width:100%;height:100%;"
+            title="Testimonio Franco"></iframe>
+        </div>
+      </div>
+      <div class="video-test-info">
+        <div class="video-test-name">Franco</div>
+        <div class="video-test-role">Frontend Developer</div>
+      </div>
+    </div>
+    <div class="video-test-card">
+      <div class="video-test-wrap">
+        <div style="padding:56.25% 0 0 0;position:relative;">
+          <iframe
+            id="testLuciano"
+            src="https://player.vimeo.com/video/1219977466?title=0&byline=0&portrait=0&badge=0&autopause=0&muted=1&player_id=0&app_id=58479"
+            frameborder="0"
+            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            style="position:absolute;top:0;left:0;width:100%;height:100%;"
+            title="Testimonio Luciano"></iframe>
+        </div>
+      </div>
+      <div class="video-test-info">
+        <div class="video-test-name">Luciano</div>
+        <div class="video-test-role">Alumno del programa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div></div>
+
+<!-- COMPROMISO / REDUCCIÓN DE NO-SHOW -->
+<section class="commitment-section">
+  <div class="commitment-box">
+    <p class="label">Antes de tu sesión</p>
+    <p>Tu cupo está reservado en la agenda de Ailén — es un espacio 1 a 1, no una llamada grupal, así que se aparta tiempo específicamente para tu caso.</p>
+    <ul class="commitment-list">
+      <li>Buscá un lugar tranquilo, con buena conexión y sin interrupciones</li>
+      <li>Tené a mano ejemplos concretos de situaciones en las que el inglés te jugó en contra</li>
+      <li>Si surge un imprevisto y no podés asistir, avisá con anticipación para reprogramar</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  © 2025 Fluency for Work · Ailén Zacchino
+</footer>
+
+<script src="https://player.vimeo.com/api/player.js"></script>
+<script>
+  // ─── PERSONALIZACIÓN POR URL (mismo patrón que la landing principal) ────
+  // Ejemplo de link a enviar: .../seguimiento.html?nombre=Juan&fecha=25/08&hora=15:00hs
+  function getParams() {
+    const p = new URLSearchParams(window.location.search);
+    return {
+      nombre: p.get('nombre') || '',
+      fecha:  p.get('fecha')  || '',
+      hora:   p.get('hora')   || ''
+    };
+  }
+
+  (function personalizar() {
+    const { nombre, fecha, hora } = getParams();
+    if (nombre) {
+      document.getElementById('heroTitle').innerHTML = `Hola ${nombre}, <em>antes de tu sesión, mirá esto.</em>`;
+    }
+    if (fecha || hora) {
+      const box = document.getElementById('sessionBox');
+      const details = document.getElementById('sessionDetails');
+      let text = '';
+      if (fecha) text += fecha;
+      if (fecha && hora) text += ' · ';
+      if (hora) text += hora;
+      details.textContent = text;
+      box.style.display = 'inline-block';
+    }
+  })();
+
+  // ─── AUTOPLAY AL ESTAR EN PANTALLA ────────────────────────
+  const videoIds = ['videoIntro', 'videoObj', 'videoEtapas', 'testFranco', 'testLuciano'];
+  const players = {};
+
+  videoIds.forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el) players[id] = new Vimeo.Player(el);
+  });
+
+  const videoObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      const id = entry.target.id;
+      const player = players[id];
+      if (!player) return;
+
+      if (entry.isIntersecting) {
+        player.play().then(function() {
+          // Una vez que arrancó reproduciendo, intenta activar el sonido.
+          player.setVolume(1);
+          return player.setMuted(false);
+        }).catch(function() {
+          // Si el navegador bloquea el sonido, se queda reproduciendo muteado.
+        });
+      } else {
+        player.pause();
+      }
+    });
+  }, { threshold: 0.6 });
+
+  videoIds.forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el) videoObs.observe(el);
+  });
+
+  // ─── SCROLL REVEAL ────────────────────────────────────────
+  const obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(function(el) { obs.observe(el); });
+</script>
+
+</body>
+</html>
